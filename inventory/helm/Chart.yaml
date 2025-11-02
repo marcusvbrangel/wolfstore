@@ -1,0 +1,12 @@
+apiVersion: v2
+name: inventory
+description: A Helm chart for Inventory microservice
+type: application
+version: 0.1.0
+appVersion: "0.0.1"
+keywords:
+  - inventory
+  - microservice
+  - ecommerce
+maintainers:
+  - name: WolfStore
