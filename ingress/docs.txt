@@ -1,0 +1,87 @@
+
+
+=================================================================================
+
+
+https://github.com/kubernetes/ingress-nginx
+
+https://kubernetes.io/docs/concepts/services-networking/ingress/
+
+https://kubernetes.github.io/ingress-nginx/deploy/
+
+
+=================================================================================
+
+minikube ip
+
+    192.168.49.2
+
+cat /etc/hosts
+
+sudo vim /etc/hosts
+
+    192.168.49.2   wolfstore.com
+
+ping 192.168.49.2
+
+kubectl apply -f ingress.yaml
+
+    ingress.networking.k8s.io/wolfstore-ingress created
+
+
+kubectl get pods -n ingress-nginx
+
+    NAME                                       READY   STATUS      RESTARTS   AGE
+    ingress-nginx-admission-create-kpdpr       0/1     Completed   0          82m
+    ingress-nginx-admission-patch-x44b7        0/1     Completed   0          82m
+    ingress-nginx-controller-9cc49f96f-f4xbj   1/1     Running     0          82m
+
+
+kubectl logs ingress-nginx-controller-9cc49f96f-f4xbj -n ingress-nginx
+
+    NGINX Ingress controller
+    Release:       v1.13.2
+    Build:         11c69a64ce3c5bdfb6782434d9f62296d4b42179
+    Repository:    https://github.com/kubernetes/ingress-nginx
+    nginx version: nginx/1.27.1
+    192.168.49.1 - - [02/Nov/2025:21:45:56 +0000] "GET /api/api/v1/catalogs HTTP/1.1" 200 3643 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36
+    (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36" 484 0.010 [wolfstore-catalogue-8080] [] 10.244.0.41:8080 3643 0.010 200
+    fcced0139c2e8f85355f8d5a6d3611e9
+
+
+curl http://wolfstore.com/api/api/v1/catalogs
+
+
+=================================================================================
+
+
+
+=================================================================================
+
+
+
+=================================================================================
+
+
+
+=================================================================================
+
+
+
+
+=================================================================================
+
+
+
+=================================================================================
+
+
+
+=================================================================================
+
+
+
+
+=================================================================================
+
+
