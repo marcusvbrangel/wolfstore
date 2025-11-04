@@ -1,0 +1,164 @@
+
+===========================================================
+
+
+Dentro do pod do postgres, execute:
+
+  psql -U inventory_user -d inventory_db
+
+  Ou com a senha explícita:
+
+  psql -U inventory_user -d inventory_db -W
+  # Depois digite a senha: inventorypass
+
+  Se quiser conectar como superuser (postgres):
+
+  psql -U postgres
+  # Senha: inventorypass
+
+  Depois de conectar, você pode:
+
+  -- Ver databases
+  \l
+
+  -- Conectar a um banco específico
+  \c inventory_db
+
+  -- Ver tabelas
+  \dt
+
+  -- Ver usuários
+  \du
+
+  -- Sair
+  \q
+
+
+===========================================================
+
+
+Para ver a descrição das tabelas no PostgreSQL, use:
+
+  -- Ver todas as tabelas
+  \dt
+
+  -- Ver descrição detalhada de uma tabela específica
+  \d category
+  \d product
+
+  -- Ver apenas as colunas
+  \d+ category
+  \d+ product
+
+  -- Ver estrutura em formato verbose
+  \d+ category
+
+  Ou com SQL puro:
+
+  -- Ver informações das tabelas
+  SELECT table_name FROM information_schema.tables WHERE table_schema = 'public';
+
+  -- Ver colunas de uma tabela
+  SELECT column_name, data_type, is_nullable
+  FROM information_schema.columns
+  WHERE table_name = 'category';
+
+  SELECT column_name, data_type, is_nullable
+  FROM information_schema.columns
+  WHERE table_name = 'product';
+
+  -- Ver constraints (chaves estrangeiras, etc)
+  SELECT constraint_name, constraint_type
+  FROM information_schema.table_constraints
+  WHERE table_name = 'product';
+
+  O comando \d é o mais simples e direto para ver a estrutura das tabelas.
+
+
+
+
+
+
+
+
+===========================================================
+
+-- Criar tabela CATEGORY
+  CREATE TABLE category (
+      id UUID PRIMARY KEY,
+      name VARCHAR(255) NOT NULL,
+      description TEXT
+  );
+
+  -- Criar tabela PRODUCT
+  CREATE TABLE product (
+      id UUID PRIMARY KEY,
+      name VARCHAR(255) NOT NULL,
+      category_id UUID,
+      CONSTRAINT fk_product_category FOREIGN KEY (category_id) REFERENCES
+  category(id)
+  );
+
+  -- Criar índice para melhorar buscas
+  CREATE INDEX idx_product_category_id ON product(category_id);
+
+
+===========================================================
+
+
+ -- Inserir categorias
+  INSERT INTO category (id, name, description) VALUES
+  (gen_random_uuid(), 'Eletrônicos', 'Produtos eletrônicos em geral'),
+  (gen_random_uuid(), 'Roupas', 'Vestuário e acessórios'),
+  (gen_random_uuid(), 'Livros', 'Livros e publicações'),
+  (gen_random_uuid(), 'Alimentos', 'Alimentos e bebidas'),
+  (gen_random_uuid(), 'Esportes', 'Artigos esportivos');
+
+
+ -- Inserir produtos
+  INSERT INTO product (id, name, category_id) VALUES
+  (gen_random_uuid(), 'Notebook Dell', (SELECT id FROM category WHERE name =   'Eletrônicos')),
+  (gen_random_uuid(), 'Mouse Wireless', (SELECT id FROM category WHERE name =   'Eletrônicos')),
+  (gen_random_uuid(), 'Teclado Mecânico', (SELECT id FROM category WHERE name =   'Eletrônicos')),
+  (gen_random_uuid(), 'Monitor 24"', (SELECT id FROM category WHERE name =   'Eletrônicos')),
+  (gen_random_uuid(), 'Fone de Ouvido', (SELECT id FROM category WHERE name =   'Eletrônicos')),
+  (gen_random_uuid(), 'Camiseta Branca', (SELECT id FROM category WHERE name =   'Roupas')),
+  (gen_random_uuid(), 'Calça Jeans', (SELECT id FROM category WHERE name =   'Roupas')),
+  (gen_random_uuid(), 'Jaqueta de Couro', (SELECT id FROM category WHERE name =   'Roupas')),
+  (gen_random_uuid(), 'Sapato Esportivo', (SELECT id FROM category WHERE name =   'Roupas')),
+  (gen_random_uuid(), 'Boné Ajustável', (SELECT id FROM category WHERE name =   'Roupas')),
+  (gen_random_uuid(), 'Harry Potter', (SELECT id FROM category WHERE name =   'Livros')),
+  (gen_random_uuid(), 'Clean Code', (SELECT id FROM category WHERE name =   'Livros')),
+  (gen_random_uuid(), 'Design Patterns', (SELECT id FROM category WHERE name =   'Livros')),
+  (gen_random_uuid(), 'Java Concurrency', (SELECT id FROM category WHERE name =   'Livros')),
+  (gen_random_uuid(), 'Spring in Action', (SELECT id FROM category WHERE name =   'Livros')),
+  (gen_random_uuid(), 'Arroz Integral', (SELECT id FROM category WHERE name =   'Alimentos')),
+  (gen_random_uuid(), 'Feijão Carioca', (SELECT id FROM category WHERE name =   'Alimentos')),
+  (gen_random_uuid(), 'Macarrão Integral', (SELECT id FROM category WHERE name =   'Alimentos')),
+  (gen_random_uuid(), 'Óleo de Soja', (SELECT id FROM category WHERE name =   'Alimentos')),
+  (gen_random_uuid(), 'Sal Fino', (SELECT id FROM category WHERE name =   'Alimentos')),
+  (gen_random_uuid(), 'Bola de Futebol', (SELECT id FROM category WHERE name =   'Esportes')),
+  (gen_random_uuid(), 'Raquete de Tênis', (SELECT id FROM category WHERE name =   'Esportes')),
+  (gen_random_uuid(), 'Bicicleta Mountain Bike', (SELECT id FROM category WHERE name    = 'Esportes')),
+  (gen_random_uuid(), 'Patins Inline', (SELECT id FROM category WHERE name =   'Esportes')),
+  (gen_random_uuid(), 'Bola de Basquete', (SELECT id FROM category WHERE name =   'Esportes'));
+
+
+
+===========================================================
+
+
+
+
+===========================================================
+
+
+
+
+===========================================================
+
+
+
+===========================================================
+
+

@@ -1,12 +1,21 @@
 package com.wolfstore.inventory.model;
 
+import jakarta.persistence.*;
 import java.util.UUID;
 
+@Entity
+@Table(name = "category")
 public class Category {
 
-    UUID id;
-    String name;
-    String description;
+    @Id
+    @Column(name = "id", columnDefinition = "UUID")
+    private UUID id;
+
+    @Column(name = "name", nullable = false, length = 255)
+    private String name;
+
+    @Column(name = "description", columnDefinition = "TEXT")
+    private String description;
 
     // Getters e Setters
     public UUID getId() {
