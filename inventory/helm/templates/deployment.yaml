@@ -29,6 +29,11 @@ spec:
         - name: {{ .name }}
           value: {{ .value | quote }}
         {{- end }}
+        - name: SPRING_DATASOURCE_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: {{ .Values.database.secretName }}
+              key: {{ .Values.database.passwordKey }}
         resources:
           {{- toYaml .Values.resources | nindent 10 }}
         livenessProbe:

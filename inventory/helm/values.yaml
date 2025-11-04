@@ -25,3 +25,12 @@ env:
     value: inventory
   - name: SPRING_CLOUD_COMPATIBILITY_VERIFIER_ENABLED
     value: "false"
+  - name: SPRING_DATASOURCE_URL
+    value: "jdbc:postgresql://postgres:5432/inventory_db"
+  - name: SPRING_DATASOURCE_USERNAME
+    value: "inventory_user"
+
+# Referência ao Secret do PostgreSQL para senha
+database:
+  secretName: postgres-secret
+  passwordKey: POSTGRES_PASSWORD

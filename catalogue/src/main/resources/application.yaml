@@ -29,3 +29,9 @@ application:
     payment:
       url: http://localhost:8087
 
+logging:
+  level:
+    root: INFO
+    com.wolfstore.catalogue: DEBUG
+  pattern:
+    console: "%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
