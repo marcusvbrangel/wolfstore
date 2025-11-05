@@ -1,0 +1,102 @@
+<div class="product-detail-container">
+  <!-- Loading State -->
+  <div *ngIf="isLoading()" class="loading">
+    <p>Carregando produto...</p>
+  </div>
+
+  <!-- Form Content -->
+  <div *ngIf="!isLoading()" class="form-wrapper">
+    <div class="form-header">
+      <h1>{{ pageTitle }}</h1>
+      <button class="btn-back" (click)="onCancel()">← Voltar</button>
+    </div>
+
+    <!-- Error Message -->
+    <div *ngIf="error()" class="alert alert-error">
+      <strong>Erro:</strong> {{ error() }}
+    </div>
+
+    <!-- Success Message -->
+    <div *ngIf="success()" class="alert alert-success">
+      <strong>Sucesso:</strong> {{ success() }}
+    </div>
+
+    <!-- Form -->
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="product-form">
+      <!-- Product Name Field -->
+      <div class="form-group">
+        <label for="name">Nome do Produto *</label>
+        <input
+          type="text"
+          id="name"
+          formControlName="name"
+          class="form-control"
+          placeholder="Digite o nome do produto"
+          [disabled]="isSaving()"
+        />
+        <div *ngIf="form.get('name')?.invalid && form.get('name')?.touched" class="error-message">
+          <span *ngIf="form.get('name')?.errors?.['required']">
+            O nome do produto é obrigatório.
+          </span>
+          <span *ngIf="form.get('name')?.errors?.['minlength']">
+            O nome deve ter no mínimo 3 caracteres.
+          </span>
+        </div>
+      </div>
+
+      <!-- Category Field -->
+      <div class="form-group">
+        <label for="category">Categoria *</label>
+        <select
+          id="category"
+          formControlName="category"
+          class="form-control"
+          [disabled]="isSaving()"
+        >
+          <option value="">Selecione uma categoria</option>
+          <option *ngFor="let cat of categories" [value]="cat.id">
+            {{ cat.name }}
+          </option>
+        </select>
+        <div *ngIf="form.get('category')?.invalid && form.get('category')?.touched" class="error-message">
+          <span *ngIf="form.get('category')?.errors?.['required']">
+            Selecione uma categoria.
+          </span>
+        </div>
+        <p class="category-description" *ngIf="form.get('category')?.value">
+          {{ getCategoryDescription() }}
+        </p>
+      </div>
+
+      <!-- Form Actions -->
+      <div class="form-actions">
+        <button
+          type="submit"
+          class="btn btn-primary"
+          [disabled]="!isFormValid"
+        >
+          {{ buttonText }}
+        </button>
+
+        <button
+          *ngIf="isEditMode()"
+          type="button"
+          class="btn btn-danger"
+          (click)="onDelete()"
+          [disabled]="isSaving()"
+        >
+          Deletar Produto
+        </button>
+
+        <button
+          type="button"
+          class="btn btn-secondary"
+          (click)="onCancel()"
+          [disabled]="isSaving()"
+        >
+          Cancelar
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

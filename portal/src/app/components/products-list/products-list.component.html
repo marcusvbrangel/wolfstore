@@ -1,0 +1,42 @@
+<div class="products-container">
+  <div class="header-section">
+    <h1>Catálogo de Produtos</h1>
+    <a routerLink="/products/new" class="btn-create">+ Novo Produto</a>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading()" class="loading">
+    <p>Carregando produtos...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error()" class="error">
+    <p>{{ error() }}</p>
+  </div>
+
+  <!-- Products Grid -->
+  <div *ngIf="!isLoading() && !error()" class="products-grid">
+    <div *ngIf="products().length === 0" class="no-products">
+      <p>Nenhum produto disponível no momento.</p>
+      <a routerLink="/products/new" class="btn-create">Criar Primeiro Produto</a>
+    </div>
+
+    <div *ngFor="let product of products()" class="product-card">
+      <div class="product-header">
+        <h2>{{ product.name }}</h2>
+      </div>
+
+      <div class="product-body">
+        <div class="category">
+          <strong>Categoria:</strong>
+          <span>{{ product.category.name }}</span>
+        </div>
+        <p class="category-description">{{ product.category.description }}</p>
+      </div>
+
+      <div class="product-footer">
+        <a [routerLink]="['/products', product.id]" class="btn-view">Ver Detalhes</a>
+      </div>
+    </div>
+  </div>
+</div>

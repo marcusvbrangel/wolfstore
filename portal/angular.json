@@ -56,7 +56,8 @@
               "buildTarget": "portal:build:production"
             },
             "development": {
-              "buildTarget": "portal:build:development"
+              "buildTarget": "portal:build:development",
+              "proxyConfig": "proxy.conf.json"
             }
           },
           "defaultConfiguration": "development"
