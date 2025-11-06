@@ -1,0 +1,21 @@
+FROM nginx:1.25.2-alpine
+
+# Cópia direta dos arquivos buildados
+COPY dist/portal/browser /usr/share/nginx/html
+
+# Criar config simples
+RUN echo 'server { listen 3000; server_name _; root /usr/share/nginx/html; index index.html; location / { try_files $uri $uri/ /index.html; } }' > /etc/nginx/conf.d/default.conf
+
+# Debug: mostrar config
+RUN echo "=== NGINX CONFIG ===" && cat /etc/nginx/conf.d/default.conf
+
+# Testar config
+RUN nginx -t
+
+# Debug: mostrar arquivos
+RUN echo "=== FILES ===" && ls -lah /usr/share/nginx/html/
+
+EXPOSE 3000
+
+# Comando com debug
+CMD ["sh", "-c", "echo '=== STARTING NGINX ===' && nginx -t && echo '=== NGINX STARTED ===' && nginx -g 'daemon off;'"]

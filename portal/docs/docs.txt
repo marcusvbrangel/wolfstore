@@ -1,0 +1,87 @@
+
+ng build
+
+docker image build . -t portal:latest
+
+docker container run -p 8080:80 portal:latest
+
+docker container run -d -p 8080:80 --name portal-test portal:latest
+
+curl -v http://localhost:8080/
+
+
+http://localhost:8080
+
+lsof -i :8080
+
+kill -9 <PID>
+
+
+
+
+
+==============================================
+
+Ah! Achei o problema! Você perdeu permissão de Docker. Execute:
+
+  # 1. Adicionar seu usuário ao grupo docker
+  sudo usermod -aG docker $USER
+
+  # 2. Ativar o novo grupo (sem logout)
+  newgrp docker
+
+  # 3. Verificar se funcionou
+  docker ps
+
+  # 4. Se ainda não funcionar, tente:
+  sudo chmod 666 /var/run/docker.sock
+
+  Depois tente:
+
+  docker image build . -t portal:latest
+
+  Se ainda der erro, execute:
+
+  # Ver qual é o problema
+  id
+
+  # Se docker não aparecer nos grupos, faça logout e login novamente
+  # ou restart o Docker:
+  sudo systemctl restart docker
+
+
+
+
+
+==================================================
+
+ Perfeito! Agora teste:
+
+  # 1. Parar containers anteriores
+  docker stop $(docker ps -a | grep portal | awk '{print $1}') 2>/dev/null
+  || true
+  docker rm $(docker ps -a | grep portal | awk '{print $1}') 2>/dev/null ||
+  true
+
+  # 2. Build novo
+  docker image build . -t portal:latest --no-cache
+
+  # 3. Rodar
+  docker run -d -p 3000:3000 --name portal portal:latest
+
+  # 4. Esperar
+  sleep 3
+
+  # 5. Ver logs
+  docker logs portal
+
+  # 6. Testar
+  curl -v http://localhost:3000/
+
+  # 7. Abrir navegador
+  # http://localhost:3000
+
+
+
+
+
