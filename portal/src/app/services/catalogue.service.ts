@@ -8,7 +8,7 @@ import { ProductResponse } from '../models/product.model';
 })
 export class CatalogueService {
 
-  private apiUrl = 'http://wolfstore.com/api/api/v1/catalogs';
+  private apiUrl = '/api/v1/catalogs';
 
   constructor(private http: HttpClient) {}
 

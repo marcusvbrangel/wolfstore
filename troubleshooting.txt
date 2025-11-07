@@ -1,0 +1,134 @@
+
+========================================================
+
+Vou te mostrar como rodar uma imagem busybox para troubleshooting no Kubernetes.
+
+● Bash(which kubectl)
+  ⎿  /usr/local/bin/kubectl
+
+● Ótimo! Você tem kubectl instalado. Aqui estão as formas mais comuns de rodar busybox para
+  troubleshooting:
+
+  1. Pod interativo temporário (mais rápido)
+
+kubectl run -it --rm --image=alpine --restart=Never -n wolfstore debug-pod -- sh
+
+ apk add --no-cache curl
+
+ curl http://inventory:8080/api/v1/products
+ curl inventory:8080/api/v1/products
+
+ curl http://catalogue:8080/api/v1/catalogs
+ curl catalogue:8080/api/v1/catalogs
+
+
+
+  Este comando:
+  - Cria um pod chamado debug-pod
+  - Abre um shell interativo (-it)
+  - Remove o pod automaticamente quando sair (--rm)
+  - Usa busybox como imagem
+  - Não reinicia se falhar (--restart=Never)
+
+  2. Com acesso a um namespace específico
+
+  kubectl run -it --rm --image=busybox --restart=Never --namespace=seu-namespace debug-pod -- sh
+
+  3. Pod persistente (para investigar depois)
+
+  kubectl run debug-pod --image=busybox --restart=Never -- sleep infinity
+  kubectl exec -it debug-pod -- sh
+
+  Depois, quando terminar:
+  kubectl delete pod debug-pod
+
+  4. Com acesso à rede do cluster
+
+  kubectl run -it --rm --image=busybox --restart=Never debug-pod
+  --overrides='{"spec":{"hostNetwork":true}}' -- sh
+
+  Comandos úteis dentro do busybox para troubleshooting:
+
+  # DNS
+  nslookup kubernetes.default
+  nslookup seu-servico.seu-namespace.svc.cluster.local
+
+  # Conectividade
+  wget -O- http://seu-servico:porta
+  curl http://seu-servico:porta
+
+  # Rede
+  ip addr
+  ip route
+  netstat -an
+
+  # Processos
+  ps aux
+
+  # Sistema
+  df -h
+  free -m
+
+
+lsof -i :3000
+
+  E mate-o se necessário:
+
+  kill -9 <PID>
+
+
+========================================================
+
+helm install portal ./helm/portal -n wolfstore
+
+========================================================
+
+
+
+========================================================
+
+
+
+
+========================================================
+
+
+
+
+========================================================
+
+
+
+========================================================
+
+
+
+========================================================
+
+
+
+
+========================================================
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
